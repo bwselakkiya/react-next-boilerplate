@@ -1,7 +1,23 @@
+"use client";
 import Image from "next/image";
 import styles from "./page.module.css";
+import { useUser } from "@/context/UserContext";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Home() {
+   const { user } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (user) {
+      router.push('/dashboard');
+    } else {
+      router.push('/login');
+    }
+  }, [user]);
+
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
